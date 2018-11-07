@@ -11,3 +11,21 @@ Instead, **create a child lifetime scope from the container and resolve from tha
 
 (When you’re working with the Autofac integration libraries, this child scope creation is largely done for you so you don’t have to think about it.)
 
+```
+ private static void WriteDate()
+        {
+            // Create the scope, resolve your IDateWriter,
+            // use it, then dispose of the scope.
+            using (ILifetimeScope scope = Container.BeginLifetimeScope())
+            {
+                IDateWriter writer = scope.Resolve<IDateWriter>();
+                writer.WriteDate();
+            }
+        }
+```
+
+* http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx  
+
+Note: generally speaking, service location is largely considered an anti-pattern ([see article](http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx)). That is, **manually creating scopes everywhere and sprinkling use of the container through your code is not necessarily the best way to go**. Using the Autofac integration libraries you usually **won’t have to do what we did in the sample app above**. Instead, **things get resolved from a central, “top level” location in the application and manual resolution is rare**. Of course, how you design your app is up to you.
+
+
