@@ -29,4 +29,6 @@ Instead, **create a child lifetime scope from the container and resolve from tha
 Note: generally speaking, service location is largely considered an anti-pattern ([see article](http://blog.ploeh.dk/2010/02/03/ServiceLocatorIsAnAntiPattern.aspx)). That is, **manually creating scopes everywhere and sprinkling use of the container through your code is not necessarily the best way to go**. Using the Autofac integration libraries you usually **won’t have to do what we did in the sample app above**. Instead, **things get resolved from a central, “top level” location in the application and manual resolution is rare**. Of course, how you design your app is up to you.
 
 ### Property injection
-**Property injection is not recommended in the majority of cases**. Alternatives like the Null Object pattern, overloaded constructors or constructor parameter default values make it possible to create cleaner, “immutable” components with optional dependencies using constructor injection.
+**Property injection is not recommended in the majority of cases**. Alternatives like the Null Object pattern, overloaded constructors or constructor parameter default values make it possible to create cleaner, “immutable” components with optional dependencies using constructor injection. **While constructor parameter injection is the preferred method of passing values to a component being constructed**, you can also use property or method injection to provide values.
+
+
